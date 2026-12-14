@@ -44,9 +44,9 @@
   <circle cx="824" cy="162" r="8" fill="#2dd4bf" fill-opacity="0.22"/>
 
   <!-- Top status pill -->
-  <rect x="34" y="26" width="268" height="26" rx="13" fill="#2dd4bf" fill-opacity="0.11" stroke="#2dd4bf" stroke-opacity="0.35"/>
+  <rect x="34" y="26" width="328" height="26" rx="13" fill="#2dd4bf" fill-opacity="0.11" stroke="#2dd4bf" stroke-opacity="0.35"/>
   <circle cx="50" cy="39" r="4" fill="#2dd4bf"/>
-  <text x="63" y="43" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.4">NATAL, BRAZIL · EMBEDDED &amp; IOT</text>
+  <text x="63" y="43" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.4">NATAL, BRAZIL · EMBEDDED, SYSTEMS &amp; IOT</text>
 
   <!-- Main Heading -->
   <text x="34" y="102" fill="#f1f5f9" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="-0.8">
@@ -54,8 +54,8 @@
   </text>
 
   <!-- Subtitle -->
-  <text x="34" y="134" fill="#9fb0c4" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15.5">
-    Mechatronics Engineer crafting low-level firmware, resilient IoT platforms &amp; edge-to-cloud AI
+  <text x="34" y="134" fill="#9fb0c4" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">
+    Embedded &amp; Systems Engineer · C/C++20, Rust, Linux Kernel &amp; Python
   </text>
 
   <!-- Bottom Telemetry Metric Pills -->
@@ -68,8 +68,8 @@
     <text x="192" y="17" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="0.6">ACADEMIC MERIT</text>
     <text x="192" y="34" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">Top Graduate · S&amp;T</text>
 
-    <rect x="376" y="0" width="176" height="44" rx="10" fill="#121a24" stroke="#2dd4bf" stroke-opacity="0.32"/>
-    <text x="390" y="17" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="0.6">CORE ARCHITECTURE</text>
-    <text x="390" y="34" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">Edge → Cloud IoT</text>
+    <rect x="376" y="0" width="186" height="44" rx="10" fill="#121a24" stroke="#2dd4bf" stroke-opacity="0.32"/>
+    <text x="390" y="17" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="0.6">INTERACTIVE LAB</text>
+    <text x="390" y="34" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">8 Live Simulators</text>
   </g>
 </svg>
