@@ -17,10 +17,35 @@
   <a href="https://ellops.github.io/images/resume_port.pdf">
     <img src="https://img.shields.io/badge/Curr%C3%ADculo-PT_PDF-1e293b?style=for-the-badge&logo=readthedocs&logoColor=f1f5f9" alt="Currículo Português" />
   </a>
+  <a href="https://www.linkedin.com/in/ellops/">
+    <img src="https://img.shields.io/badge/LinkedIn-Ewerton_Lopes-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn Ewerton Lopes" />
+  </a>
   <a href="mailto:ewerton.va.lopes@gmail.com">
     <img src="https://img.shields.io/badge/Contact-Email-0d9488?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Ewerton" />
   </a>
 </p>
+
+---
+
+### Roboldo — Humanoid Robot Body & Electrical Design (Fusion 360 · Eagle · Raspberry Pi 5)
+
+<table>
+  <tr>
+    <td width="42%"><img src="./assets/roboldo-render.webp" alt="Roboldo humanoid robot modeled in Fusion 360" width="100%" /></td>
+    <td>
+
+- **Body:** 16 servos, bearing-supported joints, and wheeled feet, designed for 3D printing in Fusion 360.
+- **Main PCB (ROBOLDO MAIN v1):** 2-layer, 2 oz copper, 72 × 100 mm to JLCPCB rules, with two `PCA9685` servo drivers for a Raspberry Pi 5.
+- **Power:** 3S LiPo into dual buck converters (6.0 V servos / 5.1 V logic) with E-Stop protection, sized with energy-balance scripts.
+- An Eagle component library for the robot's parts.
+
+<img src="./assets/roboldo-pcb-top.webp" alt="ROBOLDO MAIN v1 PCB, 3D top view" width="70%" />
+
+[CAD repository →](https://github.com/ROBOLDO-UERN/Roboldo-Hardware-CAD)
+
+</td>
+  </tr>
+</table>
 
 ---
 
@@ -30,7 +55,7 @@ A 6-repository interoperable telemetry, control, and signed-OTA stack sharing **
 
 | Repository | CI | Stack | Architecture & Verification Highlights |
 | :--- | :--- | :--- | :--- |
-| **[`telemetry-node-esp32`](https://github.com/Ellops/telemetry-node-esp32)** | [![CI](https://github.com/Ellops/telemetry-node-esp32/actions/workflows/ci.yml/badge.svg)](https://github.com/Ellops/telemetry-node-esp32/actions/workflows/ci.yml) | `Rust (#![no_std])` · `ESP32-C3` · `Embassy` · `esp-hal` | Bare-metal RISC-V async Wi-Fi/TCP firmware, zero-alloc `tgw1-wire` (`#![forbid(unsafe_code)]`) codec & resync `StreamFramer`, `TGW2` TLV/HMAC/OTA frames, and host `node-sim`. |
+| **[`telemetry-node-esp32`](https://github.com/Ellops/telemetry-node-esp32)** | [![CI](https://github.com/Ellops/telemetry-node-esp32/actions/workflows/ci.yml/badge.svg)](https://github.com/Ellops/telemetry-node-esp32/actions/workflows/ci.yml) | `Rust (#![no_std])` · `ESP32-C3` · `Embassy` · `esp-hal` | Bare-metal RISC-V async Wi-Fi/TCP firmware, zero-alloc `tgw1-wire` (`#![forbid(unsafe_code)]`) codec & resync `StreamFramer`, `TGW2` TLV/HMAC frames, host `node-sim`, and **Ed25519-signed A/B OTA installs relayed by the gateway, tested on an ESP32-C3 SuperMini** (trial boot, anti-rollback, automatic rollback). |
 | **[`tgw-chardev`](https://github.com/Ellops/tgw-chardev)** | [![CI](https://github.com/Ellops/tgw-chardev/actions/workflows/ci.yml/badge.svg)](https://github.com/Ellops/tgw-chardev/actions/workflows/ci.yml) | `Linux 6.x Kernel C` · `POSIX C11` · `Rust` · `QEMU` | Out-of-tree `/dev/tgw_ring` character driver (`kfifo`, `spin_lock_irqsave`, `wait_queue`, `poll()`, `ioctl`, `sysfs`), zero-FPU 40B fixed-point UAPI ABI (`6.2`–`6.16+`), 7-stage `tgw_ctl selftest` booted in QEMU CI, and Rust `tgw-bridge` daemon. |
 | **[`tgw-rt-engine`](https://github.com/Ellops/tgw-rt-engine)** | [![CI](https://github.com/Ellops/tgw-rt-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Ellops/tgw-rt-engine/actions/workflows/ci.yml) | `Modern C++20` · `Lock-Free SPSC` · `DSP` · `ASan/UBSan/TSan` | Cache-line-aligned (`alignas(64)`) lock-free SPSC rings (`160M msg/s`), zero-heap EMA + 16-pt RMS + online Welford Z-score anomaly pipeline (`3.40M frames/s`), `consteval` CRC-16, GCC/Clang/MSVC sanitizer matrix. |
 | **[`tgw-control-ota`](https://github.com/Ellops/tgw-control-ota)** | [![CI](https://github.com/Ellops/tgw-control-ota/actions/workflows/ci.yml/badge.svg)](https://github.com/Ellops/tgw-control-ota/actions/workflows/ci.yml) | `Rust (#![no_std] + Tokio)` · `Ed25519` · `HMAC-SHA256` | 4-crate workspace (`#![forbid(unsafe_code)]` core): pure-Rust SHA-256/HMAC `CommandGuard`, `ed25519-dalek` signed A/B flash OTA with anti-rollback & watchdog recovery, Tokio `RulesEngine`, and Home Assistant MQTT Discovery. |
@@ -82,18 +107,26 @@ Instead of static screenshots, my [Live Lab (`ellops.github.io/#lab`)](https://e
 
 ### Background & Capabilities
 
-- **Research Experience:** IoT Research Developer — **SAIOT Project @ UFRN** *(2021 – 2024)* — Built reusable C/C++ device SDKs, custom IoT hardware nodes, and maintained MQTT / Node.js / React / Docker / MySQL / Redis infrastructure.
+- **Experience:**
+  - **Freelance Embedded Systems & Edge AI Specialist** — *Upwork, Workana & Direct Contracts* *(May 2023 – Present)* — Delivered 20+ IoT products for 4–5 clients (schematics, firmware, hand-built prototypes, manufacturing files), including an Edge AI queue monitor (YOLO on Raspberry Pi 5 + Hailo-8), an I2S-audio mouse-detection sensor, and a BLE health sensor; connected ESP devices to Dockerized MQTT / InfluxDB / Grafana backends; wrote and graded LLM-training tasks (Outlier AI).
+  - **Embedded Systems Resident** — *EmbarcaTech (MCTI / Softex), IFRN* *(May 2024 – May 2025)* — Optimized real-time Edge AI vision on constrained embedded targets for fish recognition and biometric tracking; integrated cameras and sensors over SPI / I2C / UART with low-power routines; co-authored the residency's paper (*Revista ft*, 2026).
+  - **IoT Research Developer** — *SAIOT Project @ UFRN* *(Jan 2021 – Dec 2024)* — Architected a reusable ESP32 C/C++ device library (provisioning, local persistence, MQTT/WebSocket telemetry) used across 40+ IoT devices; built sensor/actuator nodes and maintained containerized Node.js / React / MySQL / Redis services on GitLab.
+  - **Embedded Systems Intern** — *Cabugi Solar* *(Feb 2022 – Apr 2023)* — Engineered C/C++ peripheral drivers and hardware PWM controllers on ESP32 / ARM Cortex-M; assisted with multi-layer PCB layout and SMT prototyping; verified signal integrity with oscilloscopes and logic analyzers.
 - **Education:**
-  - **B.Sc. in Mechatronic Engineering** — Federal University of Rio Grande do Norte (UFRN)
-  - **B.Sc. in Science and Technology** — UFRN *(2022)* · **Academic Merit Award (Top Graduate of the Period)**
+  - **B.Sc. in Mechatronics Engineering** — Federal University of Rio Grande do Norte (UFRN) *(2026)*
+  - **B.Sc. in Science and Technology** — UFRN *(2023)* · **Academic Merit Award (Top Graduate of the Period)**
+- **Publications, Registration & Certification:**
+  - E. V. Lopes et al., "Design and implementation of an IoT based wheelchair for the treatment of spinal cord injuries," *IEEE MetroInd4.0&IoT 2023*, Brescia, Italy. [doi:10.1109/MetroInd4.0IoT57462.2023.10180020](https://doi.org/10.1109/MetroInd4.0IoT57462.2023.10180020)
+  - A. K. M. da Silva, E. V. Lopes et al., "Quality classification and logistic traceability of tuna using computer vision" (in Portuguese), *Revista ft*, vol. 30, no. 157, Apr. 2026. [doi:10.69849/jn8fqd45](https://doi.org/10.69849/jn8fqd45)
+  - **AcessaECT** — co-developer of INPI-registered software (UFRN, 2022) · **Embedded Systems & Edge AI Training**, 74 h — PNAAT (MCTI Futuro / Softex, 2026)
 - **Core Toolkit:**
-  - **Embedded & Low-Level:** `C`, `C++20 (Lock-Free / DSP)`, `Rust (no_std / Embassy)`, `Linux Kernel & Drivers`, `ESP-IDF (ESP32 / ESP32-C3 / ESP8266)`, `RP2040 / PIO`, `STM32`, `ATmega`, `Assembly`, `MicroPython`
-  - **IoT, Security & Protocols:** `TGW1/TGW2 Binary (CRC-16 / TLV)`, `HMAC-SHA256`, `Ed25519 Signed A/B OTA`, `MQTT`, `TCP/IP`, `Modbus`, `WebSockets`, `SPIFFS`
-  - **Cloud, SDKs & Data:** `Rust (Loco.rs / Axum / Tokio)`, `Python 3.11+ (asyncio / mypy --strict / Hypothesis / OpenCV)`, `Node.js`, `React`, `Docker`, `QEMU & Sanitizers (ASan/UBSan/TSan)`, `InfluxDB`, `Grafana`, `MySQL`, `Redis`, `Linux`, `Git`
-  - **Engineering & Languages:** Mechanical & Electrical CAD · Portuguese (Native), English (Advanced), Spanish & German (Basic)
+  - **Embedded & Low-Level:** `C`, `C++20 (Lock-Free / DSP)`, `Rust (no_std / Embassy)`, `Linux Kernel & Drivers`, `ESP-IDF (ESP32 / ESP32-C3 / ESP8266)`, `FreeRTOS`, `ARM Cortex-M / STM32`, `RP2040 / PIO`, `ATmega`, `Assembly`, `MicroPython`
+  - **IoT, Security & Protocols:** `TGW1/TGW2 Binary (CRC-16 / TLV)`, `HMAC-SHA256`, `Ed25519 Signed A/B OTA (hardware-tested)`, `MQTT (Mosquitto)`, `TCP/IP`, `BLE`, `WebSockets`, `SPIFFS`
+  - **Cloud, SDKs & Data:** `Rust (Loco.rs / Axum / Tokio / SQLx)`, `Python 3.11+ (asyncio / mypy --strict / Hypothesis / OpenCV)`, `Node.js`, `React`, `Docker`, `QEMU & Sanitizers (ASan/UBSan/TSan)`, `Telegraf`, `InfluxDB`, `Grafana`, `MySQL / SQLite`, `Redis`, `Linux`, `Git`
+  - **Engineering CAD & Languages:** `PCB Design (Fusion 360 / Eagle)`, `Mechanical CAD & 3D Printing (Fusion 360)`, `SolidWorks`, `AutoCAD`, `MATLAB/Simulink` · Portuguese (Native), English (Advanced), Spanish & German (Basic)
 
 ---
 
 <p align="center">
-  <sub>Explore the full interactive portfolio at <a href="https://ellops.github.io/">ellops.github.io</a> &middot; Reach out at <a href="mailto:ewerton.va.lopes@gmail.com">ewerton.va.lopes@gmail.com</a></sub>
+  <sub>Explore the full interactive portfolio at <a href="https://ellops.github.io/">ellops.github.io</a> &middot; Connect on <a href="https://www.linkedin.com/in/ellops/">LinkedIn</a> &middot; Reach out at <a href="mailto:ewerton.va.lopes@gmail.com">ewerton.va.lopes@gmail.com</a></sub>
 </p>
