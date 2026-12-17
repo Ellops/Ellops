@@ -27,28 +27,6 @@
 
 ---
 
-### Roboldo — Humanoid Robot Body & Electrical Design (Fusion 360 · Eagle · Raspberry Pi 5)
-
-<table>
-  <tr>
-    <td width="42%"><img src="./assets/roboldo-render.webp" alt="Roboldo humanoid robot modeled in Fusion 360" width="100%" /></td>
-    <td>
-
-- **Body:** 16 servos, bearing-supported joints, and wheeled feet, designed for 3D printing in Fusion 360.
-- **Main PCB (ROBOLDO MAIN v1):** 2-layer, 2 oz copper, 72 × 100 mm to JLCPCB rules, with two `PCA9685` servo drivers for a Raspberry Pi 5.
-- **Power:** 3S LiPo into dual buck converters (6.0 V servos / 5.1 V logic) with E-Stop protection, sized with energy-balance scripts.
-- An Eagle component library for the robot's parts.
-
-<img src="./assets/roboldo-pcb-top.webp" alt="ROBOLDO MAIN v1 PCB, 3D top view" width="70%" />
-
-[CAD repository →](https://github.com/ROBOLDO-UERN/Roboldo-Hardware-CAD)
-
-</td>
-  </tr>
-</table>
-
----
-
 ### TGW1 / TGW2 End-to-End Systems Suite (Rust · Linux Kernel · C++20 · Python)
 
 A 6-repository interoperable telemetry, control, and signed-OTA stack sharing **byte-for-byte `TGW1` / `TGW2` binary wire parity** across bare-metal RISC-V, Linux kernel space, lock-free C++20, async Rust, and typed Python. Frames use a `"TG"` synchronization preamble, big-endian network order, `CRC-16/CCITT-FALSE` integrity, dynamic `TLV` channels, constant-time `HMAC-SHA256` anti-replay downlink commands, and `Ed25519`-signed A/B flash OTA updates.
@@ -61,6 +39,28 @@ A 6-repository interoperable telemetry, control, and signed-OTA stack sharing **
 | **[`tgw-control-ota`](https://github.com/Ellops/tgw-control-ota)** | [![CI](https://github.com/Ellops/tgw-control-ota/actions/workflows/ci.yml/badge.svg)](https://github.com/Ellops/tgw-control-ota/actions/workflows/ci.yml) | `Rust (#![no_std] + Tokio)` · `Ed25519` · `HMAC-SHA256` | 4-crate workspace (`#![forbid(unsafe_code)]` core): pure-Rust SHA-256/HMAC `CommandGuard`, `ed25519-dalek` signed A/B flash OTA with anti-rollback & watchdog recovery, Tokio `RulesEngine`, and Home Assistant MQTT Discovery. |
 | **[`telemetry-gateway`](https://github.com/Ellops/telemetry-gateway)** | [![CI](https://github.com/Ellops/telemetry-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/Ellops/telemetry-gateway/actions/workflows/ci.yml) | `Rust` · `Loco.rs 1.4` · `Axum 0.8` · `Tokio` · `SeaORM` | Async binary TCP ingest server (`:9000` `FrameCodec`), bidirectional `TcpDeviceRegistry` command dispatch, JWT-authenticated fleet REST API (`:5150`), SQLite storage, and background `AlertEvaluator` worker. |
 | **[`tgw-py-sdk`](https://github.com/Ellops/tgw-py-sdk)** | [![CI](https://github.com/Ellops/tgw-py-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/Ellops/tgw-py-sdk/actions/workflows/ci.yml) | `Python 3.11+` · `asyncio` · `mypy --strict` · `Hypothesis` | Zero-mandatory-dependency SDK covering all 9 `TGW1`/`TGW2` frame payloads, multiplexed `AsyncTgwClient`/`AsyncTgwServer`, `CommandGuard`, Ed25519 `TGW-OTA-V1` signing, online Welford/EWMA anomaly detector, and Hypothesis property fuzzer. |
+
+---
+
+### Roboldo — UERN Humanoid Robot, Design Consulting (Fusion 360 · Eagle · Raspberry Pi 5)
+
+*A master's research project at UERN, which owns the design. I work on its body and electronics as an outside consultant.*
+
+<table>
+  <tr>
+    <td width="42%"><img src="./assets/roboldo-render.webp" alt="Roboldo humanoid robot modeled in Fusion 360" width="100%" /></td>
+    <td>
+
+- **Body:** 16 servos, bearing-supported joints, and wheeled feet, designed for 3D printing in Fusion 360.
+- **Main PCB (ROBOLDO MAIN v1):** 2-layer, 2 oz copper, 72 × 100 mm to JLCPCB rules, with two `PCA9685` servo drivers for a Raspberry Pi 5.
+- **Power:** 3S LiPo into dual buck converters (6.0 V servos / 5.1 V logic) with E-Stop protection, sized with energy-balance scripts.
+- An Eagle component library for the robot's parts.
+
+[UERN's CAD repository →](https://github.com/ROBOLDO-UERN/Roboldo-Hardware-CAD)
+
+</td>
+  </tr>
+</table>
 
 ---
 
@@ -81,10 +81,11 @@ Instead of static screenshots, my [Live Lab (`ellops.github.io/#lab`)](https://e
 
 ---
 
-### More Embedded Firmware, Hardware & Applied AI Repositories
+### More Repositories: Rust Backend, Embedded Firmware, Hardware & Applied AI
 
 | Repository | Stack | Engineering Highlights |
 | :--- | :--- | :--- |
+| **[`FiguresLoja`](https://github.com/Misians/FiguresLoja/tree/main/backend)** | `Rust` · `Axum 0.8` · `SQLx` · `SQLite` | REST API I wrote for an online shop of resin figures 3D-printed and painted to order: 21 endpoints, Argon2 + JWT auth with customer/admin roles, single-transaction checkout (stock check, order, stock decrement, cart clear), order pipeline `confirmed → printing → painting → shipped → delivered`, and 6 end-to-end API tests. |
 | **[`iotcurrent`](https://github.com/Ellops/iotcurrent)** | `C` · `ESP8266 RTOS` · `SPIFFS` · `MQTT` · `Docker` | Battery-powered SCT-013 AC current monitor with deadband ($\Delta I \ge 0.5\text{ A}$) & heartbeat logging, zero-heap stack JSON batching, atomic SPIFFS rollback, Light Sleep (~1.5 mA), OTA, and Mosquitto → Telegraf → InfluxDB v2 → Grafana backend. |
 | **[`iotoven`](https://github.com/Ellops/iotoven)** | `C` · `ESP-IDF` · `FreeRTOS` · `Python` | SMD reflow oven retrofit controller featuring 4 Hz FreeRTOS tasks, VSPI 2 MHz thermocouple acquisition, discrete filtered-derivative PID (`N_filter=100`), 13-bit 500 Hz LEDC PWM, and Python thermal modeling. |
 | **[`SafePredict`](https://github.com/Ellops/SafePredict)** | `C` · `RP2040` · `PIO` · `LWIP` · `mbedTLS` | Predictive motor monitoring firmware on Raspberry Pi Pico (RP2040) combining MPU6050 vibration, DHT11 PIO capture, current sensing, moving-average filtering, SSD1306 OLED, and Wi-Fi telemetry. |
