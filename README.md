@@ -81,10 +81,11 @@ Instead of static screenshots, my [Live Lab (`ellops.github.io/#lab`)](https://e
 
 ---
 
-### More Repositories: Rust Backend, Embedded Firmware, Hardware & Applied AI
+### More Repositories: Rust Libraries & Backend, Embedded Firmware, Hardware & Applied AI
 
 | Repository | Stack | Engineering Highlights |
 | :--- | :--- | :--- |
+| **[`spikeguard`](https://github.com/Ellops/spikeguard)** | `Rust` · `PyO3` · `NumPy` · `no_std` | Python package written in Rust, published on [PyPI](https://pypi.org/project/spikeguard/) and [crates.io](https://crates.io/crates/spikeguard): streaming EMA, sliding RMS with compensated summation, and a z-score spike detector whose baseline ignores the spikes it flags. 3–5× faster than the matching NumPy/pandas code on 1M samples; after a synthetic sensor fault it catches 49 of 50 spikes where an expanding z-score catches 0. Hypothesis property tests, wheels for Linux, Windows and macOS. |
 | **[`FiguresLoja`](https://github.com/Misians/FiguresLoja/tree/main/backend)** | `Rust` · `Axum 0.8` · `SQLx` · `SQLite` | REST API I wrote for an online shop of resin figures 3D-printed and painted to order: 21 endpoints, Argon2 + JWT auth with customer/admin roles, single-transaction checkout (stock check, order, stock decrement, cart clear), order pipeline `confirmed → printing → painting → shipped → delivered`, and 6 end-to-end API tests. |
 | **[`iotcurrent`](https://github.com/Ellops/iotcurrent)** | `C` · `ESP8266 RTOS` · `SPIFFS` · `MQTT` · `Docker` | Battery-powered SCT-013 AC current monitor with deadband ($\Delta I \ge 0.5\text{ A}$) & heartbeat logging, zero-heap stack JSON batching, atomic SPIFFS rollback, Light Sleep (~1.5 mA), OTA, and Mosquitto → Telegraf → InfluxDB v2 → Grafana backend. |
 | **[`iotoven`](https://github.com/Ellops/iotoven)** | `C` · `ESP-IDF` · `FreeRTOS` · `Python` | SMD reflow oven retrofit controller featuring 4 Hz FreeRTOS tasks, VSPI 2 MHz thermocouple acquisition, discrete filtered-derivative PID (`N_filter=100`), 13-bit 500 Hz LEDC PWM, and Python thermal modeling. |
@@ -123,7 +124,7 @@ Instead of static screenshots, my [Live Lab (`ellops.github.io/#lab`)](https://e
 - **Core Toolkit:**
   - **Embedded & Low-Level:** `C`, `C++20 (Lock-Free / DSP)`, `Rust (no_std / Embassy)`, `Linux Kernel & Drivers`, `ESP-IDF (ESP32 / ESP32-C3 / ESP8266)`, `FreeRTOS`, `ARM Cortex-M / STM32`, `RP2040 / PIO`, `ATmega`, `Assembly`, `MicroPython`
   - **IoT, Security & Protocols:** `TGW1/TGW2 Binary (CRC-16 / TLV)`, `HMAC-SHA256`, `Ed25519 Signed A/B OTA (hardware-tested)`, `MQTT (Mosquitto)`, `TCP/IP`, `BLE`, `WebSockets`, `SPIFFS`
-  - **Cloud, SDKs & Data:** `Rust (Loco.rs / Axum / Tokio / SQLx)`, `Python 3.11+ (asyncio / mypy --strict / Hypothesis / OpenCV)`, `Node.js`, `React`, `Docker`, `QEMU & Sanitizers (ASan/UBSan/TSan)`, `Telegraf`, `InfluxDB`, `Grafana`, `MySQL / SQLite`, `Redis`, `Linux`, `Git`
+  - **Cloud, SDKs & Data:** `Rust (Loco.rs / Axum / Tokio / SQLx)`, `Rust ↔ Python (PyO3 / maturin, PyPI)`, `Python 3.11+ (asyncio / mypy --strict / Hypothesis / OpenCV)`, `Node.js`, `React`, `Docker`, `QEMU & Sanitizers (ASan/UBSan/TSan)`, `Telegraf`, `InfluxDB`, `Grafana`, `MySQL / SQLite`, `Redis`, `Linux`, `Git`
   - **Engineering CAD & Languages:** `PCB Design (Fusion 360 / Eagle)`, `Mechanical CAD & 3D Printing (Fusion 360)`, `SolidWorks`, `AutoCAD`, `MATLAB/Simulink` · Portuguese (Native), English (Advanced), Spanish & German (Basic)
 
 ---
