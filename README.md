@@ -29,7 +29,7 @@
 
 ### TGW1 / TGW2 End-to-End Systems Suite (Rust · Linux Kernel · C++20 · Python)
 
-A 6-repository interoperable telemetry, control, and signed-OTA stack sharing **byte-for-byte `TGW1` / `TGW2` binary wire parity** across bare-metal RISC-V, Linux kernel space, lock-free C++20, async Rust, and typed Python. Frames use a `"TG"` synchronization preamble, big-endian network order, `CRC-16/CCITT-FALSE` integrity, dynamic `TLV` channels, constant-time `HMAC-SHA256` anti-replay downlink commands, and `Ed25519`-signed A/B flash OTA updates.
+A 6-repository interoperable telemetry, control, and signed-OTA stack sharing **byte-for-byte `TGW1` / `TGW2` binary wire parity** across bare-metal RISC-V, Linux kernel space, lock-free C++20, async Rust, and typed Python. Frames use a `"TG"` synchronization preamble, big-endian network order, `CRC-16/CCITT-FALSE` integrity, dynamic `TLV` channels, constant-time `HMAC-SHA256` anti-replay downlink commands, and `Ed25519`-signed A/B flash OTA updates. A seventh, **TGW Studio**, is the desktop tool that flashes and provisions the nodes.
 
 | Repository | CI | Stack | Architecture & Verification Highlights |
 | :--- | :--- | :--- | :--- |
@@ -39,6 +39,7 @@ A 6-repository interoperable telemetry, control, and signed-OTA stack sharing **
 | **[`tgw-control-ota`](https://github.com/Ellops/tgw-control-ota)** | [![CI](https://github.com/Ellops/tgw-control-ota/actions/workflows/ci.yml/badge.svg)](https://github.com/Ellops/tgw-control-ota/actions/workflows/ci.yml) | `Rust (#![no_std] + Tokio)` · `Ed25519` · `HMAC-SHA256` | 4-crate workspace (`#![forbid(unsafe_code)]` core): pure-Rust SHA-256/HMAC `CommandGuard`, `ed25519-dalek` signed A/B flash OTA with anti-rollback & watchdog recovery, Tokio `RulesEngine`, and Home Assistant MQTT Discovery. |
 | **[`telemetry-gateway`](https://github.com/Ellops/telemetry-gateway)** | [![CI](https://github.com/Ellops/telemetry-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/Ellops/telemetry-gateway/actions/workflows/ci.yml) | `Rust` · `Loco.rs 1.4` · `Axum 0.8` · `Tokio` · `SeaORM` | Async binary TCP ingest server (`:9000` `FrameCodec`), bidirectional `TcpDeviceRegistry` command dispatch, JWT-authenticated fleet REST API (`:5150`), SQLite storage, and background `AlertEvaluator` worker. |
 | **[`tgw-py-sdk`](https://github.com/Ellops/tgw-py-sdk)** | [![CI](https://github.com/Ellops/tgw-py-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/Ellops/tgw-py-sdk/actions/workflows/ci.yml) | `Python 3.11+` · `asyncio` · `mypy --strict` · `Hypothesis` | Zero-mandatory-dependency SDK covering all 9 `TGW1`/`TGW2` frame payloads, multiplexed `AsyncTgwClient`/`AsyncTgwServer`, `CommandGuard`, Ed25519 `TGW-OTA-V1` signing, online Welford/EWMA anomaly detector, and Hypothesis property fuzzer. |
+| **[`tgw-studio`](https://github.com/Ellops/tgw-studio)** | [![CI](https://github.com/Ellops/tgw-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/Ellops/tgw-studio/actions/workflows/ci.yml) | `Rust` · `Tauri 2` · `espflash` · `spikeguard` | Desktop app and CLI that set up the nodes over USB: checks a package's Ed25519 signature before it opens the port, flashes and provisions an ESP32-C3 in one job (5.7 s on a SuperMini), gives each node its own command key, and flags vibration spikes live with `spikeguard`. |
 
 ---
 
